@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,65 +11,65 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
 namespace PhpOffice\PhpWord\Element;
 
-use PhpOffice\PhpWord\Shared\Text as SharedText;
+use PhpOffice\Common\Text as CommonText;
 use PhpOffice\PhpWord\Style\Font;
 use PhpOffice\PhpWord\Style\Paragraph;
 
 /**
- * Link element.
+ * Link element
  */
 class Link extends AbstractElement
 {
     /**
-     * Link source.
+     * Link source
      *
      * @var string
      */
     private $source;
 
     /**
-     * Link text.
+     * Link text
      *
      * @var string
      */
     private $text;
 
     /**
-     * Font style.
+     * Font style
      *
-     * @var null|Font|string
+     * @var string|\PhpOffice\PhpWord\Style\Font
      */
     private $fontStyle;
 
     /**
-     * Paragraph style.
+     * Paragraph style
      *
-     * @var null|Paragraph|string
+     * @var string|\PhpOffice\PhpWord\Style\Paragraph
      */
     private $paragraphStyle;
 
     /**
-     * Has media relation flag; true for Link, Image, and Object.
+     * Has media relation flag; true for Link, Image, and Object
      *
      * @var bool
      */
     protected $mediaRelation = true;
 
     /**
-     * Has internal flag - anchor to internal bookmark.
+     * Has internal flag - anchor to internal bookmark
      *
      * @var bool
      */
     protected $internal = false;
 
     /**
-     * Create a new Link Element.
+     * Create a new Link Element
      *
      * @param string $source
      * @param string $text
@@ -80,15 +79,15 @@ class Link extends AbstractElement
      */
     public function __construct($source, $text = null, $fontStyle = null, $paragraphStyle = null, $internal = false)
     {
-        $this->source = SharedText::toUTF8($source);
-        $this->text = null === $text ? $this->source : SharedText::toUTF8($text);
+        $this->source = CommonText::toUTF8($source);
+        $this->text = is_null($text) ? $this->source : CommonText::toUTF8($text);
         $this->fontStyle = $this->setNewStyle(new Font('text'), $fontStyle);
         $this->paragraphStyle = $this->setNewStyle(new Paragraph(), $paragraphStyle);
         $this->internal = $internal;
     }
 
     /**
-     * Get link source.
+     * Get link source
      *
      * @return string
      */
@@ -98,17 +97,19 @@ class Link extends AbstractElement
     }
 
     /**
-     * Get link text.
+     * Get link text
+     *
+     * @return string
      */
-    public function getText(): string
+    public function getText()
     {
         return $this->text;
     }
 
     /**
-     * Get Text style.
+     * Get Text style
      *
-     * @return null|Font|string
+     * @return string|\PhpOffice\PhpWord\Style\Font
      */
     public function getFontStyle()
     {
@@ -116,9 +117,9 @@ class Link extends AbstractElement
     }
 
     /**
-     * Get Paragraph style.
+     * Get Paragraph style
      *
-     * @return null|Paragraph|string
+     * @return string|\PhpOffice\PhpWord\Style\Paragraph
      */
     public function getParagraphStyle()
     {
@@ -126,7 +127,49 @@ class Link extends AbstractElement
     }
 
     /**
-     * is internal.
+     * Get link target
+     *
+     * @deprecated 0.12.0
+     *
+     * @return string
+     *
+     * @codeCoverageIgnore
+     */
+    public function getTarget()
+    {
+        return $this->source;
+    }
+
+    /**
+     * Get Link source
+     *
+     * @deprecated 0.10.0
+     *
+     * @return string
+     *
+     * @codeCoverageIgnore
+     */
+    public function getLinkSrc()
+    {
+        return $this->getSource();
+    }
+
+    /**
+     * Get Link name
+     *
+     * @deprecated 0.10.0
+     *
+     * @return string
+     *
+     * @codeCoverageIgnore
+     */
+    public function getLinkName()
+    {
+        return $this->getText();
+    }
+
+    /**
+     * is internal
      *
      * @return bool
      */

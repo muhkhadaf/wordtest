@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,22 +11,21 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
 namespace PhpOffice\PhpWord\Writer\Word2007\Element;
 
-use PhpOffice\PhpWord\Element\Title;
+use PhpOffice\Common\XMLWriter;
 use PhpOffice\PhpWord\Element\TOC as TOCElement;
-use PhpOffice\PhpWord\Shared\XMLWriter;
 use PhpOffice\PhpWord\Style\Font;
 use PhpOffice\PhpWord\Writer\Word2007\Style\Font as FontStyleWriter;
 use PhpOffice\PhpWord\Writer\Word2007\Style\Paragraph as ParagraphStyleWriter;
 use PhpOffice\PhpWord\Writer\Word2007\Style\Tab as TabStyleWriter;
 
 /**
- * TOC element writer.
+ * TOC element writer
  *
  * @since 0.10.0
  */
@@ -36,7 +34,7 @@ class TOC extends AbstractElement
     /**
      * Write element.
      */
-    public function write(): void
+    public function write()
     {
         $xmlWriter = $this->getXmlWriter();
         $element = $this->getElement();
@@ -64,15 +62,20 @@ class TOC extends AbstractElement
     }
 
     /**
-     * Write title.
+     * Write title
+     *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
+     * @param \PhpOffice\PhpWord\Element\TOC $element
+     * @param \PhpOffice\PhpWord\Element\Title $title
+     * @param bool $writeFieldMark
      */
-    private function writeTitle(XMLWriter $xmlWriter, TOCElement $element, Title $title, bool $writeFieldMark): void
+    private function writeTitle(XMLWriter $xmlWriter, TOCElement $element, $title, $writeFieldMark)
     {
         $tocStyle = $element->getStyleTOC();
         $fontStyle = $element->getStyleFont();
         $isObject = ($fontStyle instanceof Font) ? true : false;
         $rId = $title->getRelationId();
-        $indent = (int) (($title->getDepth() - 1) * $tocStyle->getIndent());
+        $indent = ($title->getDepth() - 1) * $tocStyle->getIndent();
 
         $xmlWriter->startElement('w:p');
 
@@ -94,10 +97,7 @@ class TOC extends AbstractElement
             $styleWriter->write();
         }
         $xmlWriter->startElement('w:t');
-
-        $titleText = $title->getText();
-        $this->writeText(is_string($titleText) ? $titleText : '');
-
+        $this->writeText($title->getText());
         $xmlWriter->endElement(); // w:t
         $xmlWriter->endElement(); // w:r
 
@@ -114,23 +114,9 @@ class TOC extends AbstractElement
         $xmlWriter->startElement('w:r');
         $xmlWriter->startElement('w:instrText');
         $xmlWriter->writeAttribute('xml:space', 'preserve');
-        $xmlWriter->text("PAGEREF $rId \\h");
+        $xmlWriter->text("PAGEREF _Toc{$rId} \h");
         $xmlWriter->endElement();
         $xmlWriter->endElement();
-
-        if ($title->getPageNumber() !== null) {
-            $xmlWriter->startElement('w:r');
-            $xmlWriter->startElement('w:fldChar');
-            $xmlWriter->writeAttribute('w:fldCharType', 'separate');
-            $xmlWriter->endElement();
-            $xmlWriter->endElement();
-
-            $xmlWriter->startElement('w:r');
-            $xmlWriter->startElement('w:t');
-            $xmlWriter->text((string) $title->getPageNumber());
-            $xmlWriter->endElement();
-            $xmlWriter->endElement();
-        }
 
         $xmlWriter->startElement('w:r');
         $xmlWriter->startElement('w:fldChar');
@@ -144,9 +130,13 @@ class TOC extends AbstractElement
     }
 
     /**
-     * Write style.
+     * Write style
+     *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
+     * @param \PhpOffice\PhpWord\Element\TOC $element
+     * @param int $indent
      */
-    private function writeStyle(XMLWriter $xmlWriter, TOCElement $element, int $indent): void
+    private function writeStyle(XMLWriter $xmlWriter, TOCElement $element, $indent)
     {
         $tocStyle = $element->getStyleTOC();
         $fontStyle = $element->getStyleFont();
@@ -155,7 +145,7 @@ class TOC extends AbstractElement
         $xmlWriter->startElement('w:pPr');
 
         // Paragraph
-        if ($isObject && null !== $fontStyle->getParagraph()) {
+        if ($isObject && !is_null($fontStyle->getParagraph())) {
             $styleWriter = new ParagraphStyleWriter($xmlWriter, $fontStyle->getParagraph());
             $styleWriter->write();
         }
@@ -187,8 +177,11 @@ class TOC extends AbstractElement
 
     /**
      * Write TOC Field.
+     *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
+     * @param \PhpOffice\PhpWord\Element\TOC $element
      */
-    private function writeFieldMark(XMLWriter $xmlWriter, TOCElement $element): void
+    private function writeFieldMark(XMLWriter $xmlWriter, TOCElement $element)
     {
         $minDepth = $element->getMinDepth();
         $maxDepth = $element->getMaxDepth();
@@ -202,7 +195,7 @@ class TOC extends AbstractElement
         $xmlWriter->startElement('w:r');
         $xmlWriter->startElement('w:instrText');
         $xmlWriter->writeAttribute('xml:space', 'preserve');
-        $xmlWriter->text("TOC \\o {$minDepth}-{$maxDepth} \\h \\z \\u");
+        $xmlWriter->text("TOC \o {$minDepth}-{$maxDepth} \h \z \u");
         $xmlWriter->endElement();
         $xmlWriter->endElement();
 

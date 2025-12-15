@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,14 +11,14 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
 namespace PhpOffice\PhpWord\Style;
 
 /**
- * Paragraph indentation style.
+ * Paragraph indentation style
  *
  * @see  http://www.schemacentral.com/sc/ooxml/t-w_CT_Ind.html
  * @since 0.10.0
@@ -27,136 +26,131 @@ namespace PhpOffice\PhpWord\Style;
 class Indentation extends AbstractStyle
 {
     /**
-     * Left indentation (twip).
+     * Left indentation (twip)
      *
-     * @var null|float
+     * @var int|float
      */
     private $left = 0;
 
     /**
-     * Right indentation (twip).
+     * Right indentation (twip)
      *
-     * @var null|float
+     * @var int|float
      */
     private $right = 0;
 
     /**
-     * Additional first line indentation (twip).
+     * Additional first line indentation (twip)
      *
-     * @var null|float
+     * @var int|float
      */
-    private $firstLine = 0;
+    private $firstLine;
 
     /**
-     * Additional first line chars indentation (twip).
+     * Indentation removed from first line (twip)
      *
-     * @var int
+     * @var int|float
      */
-    private $firstLineChars = 0;
+    private $hanging;
 
     /**
-     * Indentation removed from first line (twip).
-     *
-     * @var null|float
-     */
-    private $hanging = 0;
-
-    /**
-     * Create a new instance.
+     * Create a new instance
      *
      * @param array $style
      */
-    public function __construct($style = [])
+    public function __construct($style = array())
     {
         $this->setStyleByArray($style);
     }
 
     /**
-     * Get left.
+     * Get left
+     *
+     * @return int|float
      */
-    public function getLeft(): ?float
+    public function getLeft()
     {
         return $this->left;
     }
 
     /**
-     * Set left.
+     * Set left
+     *
+     * @param int|float $value
+     * @return self
      */
-    public function setLeft(?float $value): self
+    public function setLeft($value = null)
     {
-        $this->left = $this->setNumericVal($value);
+        $this->left = $this->setNumericVal($value, $this->left);
 
         return $this;
     }
 
     /**
-     * Get right.
+     * Get right
+     *
+     * @return int|float
      */
-    public function getRight(): ?float
+    public function getRight()
     {
         return $this->right;
     }
 
     /**
-     * Set right.
+     * Set right
+     *
+     * @param int|float $value
+     * @return self
      */
-    public function setRight(?float $value): self
+    public function setRight($value = null)
     {
-        $this->right = $this->setNumericVal($value);
+        $this->right = $this->setNumericVal($value, $this->right);
 
         return $this;
     }
 
     /**
-     * Get first line.
+     * Get first line
+     *
+     * @return int|float
      */
-    public function getFirstLine(): ?float
+    public function getFirstLine()
     {
         return $this->firstLine;
     }
 
     /**
-     * Set first line.
+     * Set first line
+     *
+     * @param int|float $value
+     * @return self
      */
-    public function setFirstLine(?float $value): self
+    public function setFirstLine($value = null)
     {
-        $this->firstLine = $this->setNumericVal($value);
+        $this->firstLine = $this->setNumericVal($value, $this->firstLine);
 
         return $this;
     }
 
     /**
-     * Get first line chars.
+     * Get hanging
+     *
+     * @return int|float
      */
-    public function getFirstLineChars(): int
-    {
-        return $this->firstLineChars;
-    }
-
-    /**
-     * Set first line chars.
-     */
-    public function setFirstLineChars(int $value): self
-    {
-        $this->firstLineChars = $this->setIntVal($value, $this->firstLineChars);
-
-        return $this;
-    }
-
-    /**
-     * Get hanging.
-     */
-    public function getHanging(): ?float
+    public function getHanging()
     {
         return $this->hanging;
     }
 
     /**
-     * Set hanging.
+     * Set hanging
+     *
+     * @param int|float $value
+     * @return self
      */
-    public function setHanging(?float $value = null): self
+    public function setHanging($value = null)
     {
-        $this->hanging = $this->setNumericVal($value);
+        $this->hanging = $this->setNumericVal($value, $this->hanging);
 
         return $this;
     }

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,7 +11,7 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
@@ -22,47 +21,46 @@ use PhpOffice\PhpWord\Style\Font;
 use PhpOffice\PhpWord\Style\Paragraph;
 
 /**
- * Text break element.
+ * Text break element
  */
 class TextBreak extends AbstractElement
 {
     /**
-     * Paragraph style.
+     * Paragraph style
      *
-     * @var null|Paragraph|string
+     * @var string|\PhpOffice\PhpWord\Style\Paragraph
      */
-    private $paragraphStyle;
+    private $paragraphStyle = null;
 
     /**
-     * Text style.
+     * Text style
      *
-     * @var null|Font|string
+     * @var string|\PhpOffice\PhpWord\Style\Font
      */
-    private $fontStyle;
+    private $fontStyle = null;
 
     /**
-     * Create a new TextBreak Element.
+     * Create a new TextBreak Element
      *
      * @param mixed $fontStyle
      * @param mixed $paragraphStyle
      */
     public function __construct($fontStyle = null, $paragraphStyle = null)
     {
-        if (null !== $paragraphStyle) {
+        if (!is_null($paragraphStyle)) {
             $paragraphStyle = $this->setParagraphStyle($paragraphStyle);
         }
-        if (null !== $fontStyle) {
+        if (!is_null($fontStyle)) {
             $this->setFontStyle($fontStyle, $paragraphStyle);
         }
     }
 
     /**
-     * Set Text style.
+     * Set Text style
      *
      * @param mixed $style
      * @param mixed $paragraphStyle
-     *
-     * @return Font|string
+     * @return string|\PhpOffice\PhpWord\Style\Font
      */
     public function setFontStyle($style = null, $paragraphStyle = null)
     {
@@ -81,9 +79,9 @@ class TextBreak extends AbstractElement
     }
 
     /**
-     * Get Text style.
+     * Get Text style
      *
-     * @return null|Font|string
+     * @return string|\PhpOffice\PhpWord\Style\Font
      */
     public function getFontStyle()
     {
@@ -91,11 +89,10 @@ class TextBreak extends AbstractElement
     }
 
     /**
-     * Set Paragraph style.
+     * Set Paragraph style
      *
-     * @param   array|Paragraph|string $style
-     *
-     * @return  Paragraph|string
+     * @param   string|array|\PhpOffice\PhpWord\Style\Paragraph $style
+     * @return  string|\PhpOffice\PhpWord\Style\Paragraph
      */
     public function setParagraphStyle($style = null)
     {
@@ -112,9 +109,9 @@ class TextBreak extends AbstractElement
     }
 
     /**
-     * Get Paragraph style.
+     * Get Paragraph style
      *
-     * @return null|Paragraph|string
+     * @return string|\PhpOffice\PhpWord\Style\Paragraph
      */
     public function getParagraphStyle()
     {
@@ -122,12 +119,12 @@ class TextBreak extends AbstractElement
     }
 
     /**
-     * Has font/paragraph style defined.
+     * Has font/paragraph style defined
      *
      * @return bool
      */
     public function hasStyle()
     {
-        return null !== $this->fontStyle || null !== $this->paragraphStyle;
+        return !is_null($this->fontStyle) || !is_null($this->paragraphStyle);
     }
 }

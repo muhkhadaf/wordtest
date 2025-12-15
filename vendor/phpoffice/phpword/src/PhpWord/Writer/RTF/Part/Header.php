@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,7 +11,7 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
@@ -22,10 +21,9 @@ use PhpOffice\PhpWord\Settings;
 use PhpOffice\PhpWord\Shared\Converter;
 use PhpOffice\PhpWord\Style;
 use PhpOffice\PhpWord\Style\Font;
-use PhpOffice\PhpWord\Style\Table;
 
 /**
- * RTF header part writer.
+ * RTF header part writer
  *
  * - Character set
  * - Font table
@@ -40,18 +38,18 @@ use PhpOffice\PhpWord\Style\Table;
 class Header extends AbstractPart
 {
     /**
-     * Font table.
+     * Font table
      *
      * @var array
      */
-    private $fontTable = [];
+    private $fontTable = array();
 
     /**
-     * Color table.
+     * Color table
      *
      * @var array
      */
-    private $colorTable = [];
+    private $colorTable = array();
 
     /**
      * Get font table.
@@ -74,7 +72,7 @@ class Header extends AbstractPart
     }
 
     /**
-     * Write part.
+     * Write part
      *
      * @return string
      */
@@ -95,7 +93,7 @@ class Header extends AbstractPart
     }
 
     /**
-     * Write character set.
+     * Write character set
      *
      * @return string
      */
@@ -111,7 +109,7 @@ class Header extends AbstractPart
     }
 
     /**
-     * Write header defaults.
+     * Write header defaults
      *
      * @return string
      */
@@ -126,7 +124,7 @@ class Header extends AbstractPart
     }
 
     /**
-     * Write font table.
+     * Write font table
      *
      * @return string
      */
@@ -146,7 +144,7 @@ class Header extends AbstractPart
     }
 
     /**
-     * Write color table.
+     * Write color table
      *
      * @return string
      */
@@ -157,7 +155,7 @@ class Header extends AbstractPart
         $content .= '{';
         $content .= '\colortbl;';
         foreach ($this->colorTable as $color) {
-            [$red, $green, $blue] = Converter::htmlToRgb($color);
+            list($red, $green, $blue) = Converter::htmlToRgb($color);
             $content .= "\\red{$red}\\green{$green}\\blue{$blue};";
         }
         $content .= '}';
@@ -167,7 +165,7 @@ class Header extends AbstractPart
     }
 
     /**
-     * Write.
+     * Write
      *
      * @return string
      */
@@ -184,7 +182,7 @@ class Header extends AbstractPart
     /**
      * Register all fonts and colors in both named and inline styles to appropriate header table.
      */
-    private function registerFont(): void
+    private function registerFont()
     {
         $phpWord = $this->getParentWriter()->getPhpWord();
         $this->fontTable[] = Settings::getDefaultFontName();
@@ -212,9 +210,9 @@ class Header extends AbstractPart
     /**
      * Register border colors.
      *
-     * @param Style\Border $style
+     * @param \PhpOffice\PhpWord\Style\Border $style
      */
-    private function registerBorderColor($style): void
+    private function registerBorderColor($style)
     {
         $colors = $style->getBorderColor();
         foreach ($colors as $color) {
@@ -227,9 +225,9 @@ class Header extends AbstractPart
     /**
      * Register fonts and colors.
      *
-     * @param Style\AbstractStyle $style
+     * @param \PhpOffice\PhpWord\Style\AbstractStyle $style
      */
-    private function registerFontItems($style): void
+    private function registerFontItems($style)
     {
         $defaultFont = Settings::getDefaultFontName();
         $defaultColor = Settings::DEFAULT_FONT_COLOR;
@@ -238,14 +236,6 @@ class Header extends AbstractPart
             $this->registerTableItem($this->fontTable, $style->getName(), $defaultFont);
             $this->registerTableItem($this->colorTable, $style->getColor(), $defaultColor);
             $this->registerTableItem($this->colorTable, $style->getFgColor(), $defaultColor);
-
-            return;
-        }
-        if ($style instanceof Table) {
-            $this->registerTableItem($this->colorTable, $style->getBorderTopColor(), $defaultColor);
-            $this->registerTableItem($this->colorTable, $style->getBorderRightColor(), $defaultColor);
-            $this->registerTableItem($this->colorTable, $style->getBorderLeftColor(), $defaultColor);
-            $this->registerTableItem($this->colorTable, $style->getBorderBottomColor(), $defaultColor);
         }
     }
 
@@ -256,7 +246,7 @@ class Header extends AbstractPart
      * @param string $value
      * @param string $default
      */
-    private function registerTableItem(&$table, $value, $default = null): void
+    private function registerTableItem(&$table, $value, $default = null)
     {
         if (in_array($value, $table) === false && $value !== null && $value != $default) {
             $table[] = $value;

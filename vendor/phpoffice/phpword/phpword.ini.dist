@@ -14,8 +14,3 @@ outputEscapingEnabled = false
 
 defaultFontName = Arial
 defaultFontSize = 10
-defaultFontColor = 000000
-
-[Paper]
-
-defaultPaper = "A4"

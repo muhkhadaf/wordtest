@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,7 +11,7 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
@@ -25,24 +24,23 @@ use PhpOffice\PhpWord\Style\Paragraph;
 use PhpOffice\PhpWord\Style\Table;
 
 /**
- * Style collection.
+ * Style collection
  */
 class Style
 {
     /**
-     * Style register.
+     * Style register
      *
      * @var array
      */
-    private static $styles = [];
+    private static $styles = array();
 
     /**
-     * Add paragraph style.
+     * Add paragraph style
      *
      * @param string $styleName
-     * @param AbstractStyle|array $styles
-     *
-     * @return Paragraph
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $styles
+     * @return \PhpOffice\PhpWord\Style\Paragraph
      */
     public static function addParagraphStyle($styleName, $styles)
     {
@@ -50,13 +48,12 @@ class Style
     }
 
     /**
-     * Add font style.
+     * Add font style
      *
      * @param string $styleName
-     * @param AbstractStyle|array $fontStyle
-     * @param AbstractStyle|array $paragraphStyle
-     *
-     * @return Font
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $fontStyle
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $paragraphStyle
+     * @return \PhpOffice\PhpWord\Style\Font
      */
     public static function addFontStyle($styleName, $fontStyle, $paragraphStyle = null)
     {
@@ -64,12 +61,11 @@ class Style
     }
 
     /**
-     * Add link style.
+     * Add link style
      *
      * @param string $styleName
-     * @param AbstractStyle|array $styles
-     *
-     * @return Font
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $styles
+     * @return \PhpOffice\PhpWord\Style\Font
      */
     public static function addLinkStyle($styleName, $styles)
     {
@@ -77,13 +73,11 @@ class Style
     }
 
     /**
-     * Add numbering style.
+     * Add numbering style
      *
      * @param string $styleName
-     * @param AbstractStyle|array $styleValues
-     *
-     * @return Numbering
-     *
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $styleValues
+     * @return \PhpOffice\PhpWord\Style\Numbering
      * @since 0.10.0
      */
     public static function addNumberingStyle($styleName, $styleValues)
@@ -92,13 +86,12 @@ class Style
     }
 
     /**
-     * Add title style.
+     * Add title style
      *
-     * @param null|int $depth Provide null to set title font
-     * @param AbstractStyle|array $fontStyle
-     * @param AbstractStyle|array $paragraphStyle
-     *
-     * @return Font
+     * @param int|null $depth Provide null to set title font
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $fontStyle
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $paragraphStyle
+     * @return \PhpOffice\PhpWord\Style\Font
      */
     public static function addTitleStyle($depth, $fontStyle, $paragraphStyle = null)
     {
@@ -112,13 +105,12 @@ class Style
     }
 
     /**
-     * Add table style.
+     * Add table style
      *
      * @param string $styleName
      * @param array $styleTable
-     * @param null|array $styleFirstRow
-     *
-     * @return Table
+     * @param array|null $styleFirstRow
+     * @return \PhpOffice\PhpWord\Style\Table
      */
     public static function addTableStyle($styleName, $styleTable, $styleFirstRow = null)
     {
@@ -126,10 +118,9 @@ class Style
     }
 
     /**
-     * Count styles.
+     * Count styles
      *
      * @return int
-     *
      * @since 0.10.0
      */
     public static function countStyles()
@@ -142,17 +133,16 @@ class Style
      *
      * @since 0.10.0
      */
-    public static function resetStyles(): void
+    public static function resetStyles()
     {
-        self::$styles = [];
+        self::$styles = array();
     }
 
     /**
-     * Set default paragraph style.
+     * Set default paragraph style
      *
-     * @param AbstractStyle|array $styles Paragraph style definition
-     *
-     * @return Paragraph
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $styles Paragraph style definition
+     * @return \PhpOffice\PhpWord\Style\Paragraph
      */
     public static function setDefaultParagraphStyle($styles)
     {
@@ -160,9 +150,9 @@ class Style
     }
 
     /**
-     * Get all styles.
+     * Get all styles
      *
-     * @return AbstractStyle[]
+     * @return \PhpOffice\PhpWord\Style\AbstractStyle[]
      */
     public static function getStyles()
     {
@@ -170,11 +160,10 @@ class Style
     }
 
     /**
-     * Get style by name.
+     * Get style by name
      *
      * @param string $styleName
-     *
-     * @return ?AbstractStyle Paragraph|Font|Table|Numbering
+     * @return \PhpOffice\PhpWord\Style\AbstractStyle Paragraph|Font|Table|Numbering
      */
     public static function getStyle($styleName)
     {
@@ -186,15 +175,14 @@ class Style
     }
 
     /**
-     * Set style values and put it to static style collection.
+     * Set style values and put it to static style collection
      *
      * The $styleValues could be an array or object
      *
      * @param string $name
-     * @param AbstractStyle $style
-     * @param AbstractStyle|array $value
-     *
-     * @return AbstractStyle
+     * @param \PhpOffice\PhpWord\Style\AbstractStyle $style
+     * @param array|\PhpOffice\PhpWord\Style\AbstractStyle $value
+     * @return \PhpOffice\PhpWord\Style\AbstractStyle
      */
     private static function setStyleValues($name, $style, $value = null)
     {

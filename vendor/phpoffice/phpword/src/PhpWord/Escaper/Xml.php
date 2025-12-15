@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,7 +11,7 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
@@ -27,6 +26,7 @@ class Xml extends AbstractEscaper
 {
     protected function escapeSingleValue($input)
     {
-        return (null !== $input) ? htmlspecialchars($input, ENT_QUOTES) : '';
+        // todo: omit encoding parameter after migration onto PHP 5.4
+        return htmlspecialchars($input, ENT_QUOTES, 'UTF-8');
     }
 }

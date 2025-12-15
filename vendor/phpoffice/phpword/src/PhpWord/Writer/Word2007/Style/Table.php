@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,19 +11,19 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
 namespace PhpOffice\PhpWord\Writer\Word2007\Style;
 
-use PhpOffice\PhpWord\Shared\XMLWriter;
+use PhpOffice\Common\XMLWriter;
 use PhpOffice\PhpWord\SimpleType\TblWidth;
 use PhpOffice\PhpWord\Style\Table as TableStyle;
 use PhpOffice\PhpWord\Writer\Word2007\Element\TableAlignment;
 
 /**
- * Table style writer.
+ * Table style writer
  *
  * @since 0.10.0
  */
@@ -38,7 +37,7 @@ class Table extends AbstractStyle
     /**
      * Write style.
      */
-    public function write(): void
+    public function write()
     {
         $style = $this->getStyle();
         $xmlWriter = $this->getXmlWriter();
@@ -59,8 +58,11 @@ class Table extends AbstractStyle
 
     /**
      * Write full style.
+     *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
+     * @param \PhpOffice\PhpWord\Style\Table $style
      */
-    private function writeStyle(XMLWriter $xmlWriter, TableStyle $style): void
+    private function writeStyle(XMLWriter $xmlWriter, TableStyle $style)
     {
         // w:tblPr
         $xmlWriter->startElement('w:tblPr');
@@ -102,11 +104,12 @@ class Table extends AbstractStyle
     }
 
     /**
-     * Enable/Disable automatic resizing of the table.
+     * Enable/Disable automatic resizing of the table
      *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
      * @param string $layout autofit / fixed
      */
-    private function writeLayout(XMLWriter $xmlWriter, $layout): void
+    private function writeLayout(XMLWriter $xmlWriter, $layout)
     {
         $xmlWriter->startElement('w:tblLayout');
         $xmlWriter->writeAttribute('w:type', $layout);
@@ -115,8 +118,11 @@ class Table extends AbstractStyle
 
     /**
      * Write margin.
+     *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
+     * @param \PhpOffice\PhpWord\Style\Table $style
      */
-    private function writeMargin(XMLWriter $xmlWriter, TableStyle $style): void
+    private function writeMargin(XMLWriter $xmlWriter, TableStyle $style)
     {
         if ($style->hasMargin()) {
             $xmlWriter->startElement('w:tblCellMar');
@@ -131,8 +137,11 @@ class Table extends AbstractStyle
 
     /**
      * Write border.
+     *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
+     * @param \PhpOffice\PhpWord\Style\Table $style
      */
-    private function writeBorder(XMLWriter $xmlWriter, TableStyle $style): void
+    private function writeBorder(XMLWriter $xmlWriter, TableStyle $style)
     {
         if ($style->hasBorder()) {
             $xmlWriter->startElement('w:tblBorders');
@@ -147,13 +156,14 @@ class Table extends AbstractStyle
     }
 
     /**
-     * Writes a table width.
+     * Writes a table width
      *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
      * @param string $elementName
      * @param string $unit
-     * @param float|int $width
+     * @param int|float $width
      */
-    private function writeTblWidth(XMLWriter $xmlWriter, $elementName, $unit, $width = null): void
+    private function writeTblWidth(XMLWriter $xmlWriter, $elementName, $unit, $width = null)
     {
         if (null === $width) {
             return;
@@ -166,8 +176,11 @@ class Table extends AbstractStyle
 
     /**
      * Write row style.
+     *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
+     * @param \PhpOffice\PhpWord\Style\Table $style
      */
-    private function writeFirstRow(XMLWriter $xmlWriter, TableStyle $style): void
+    private function writeFirstRow(XMLWriter $xmlWriter, TableStyle $style)
     {
         $xmlWriter->startElement('w:tblStylePr');
         $xmlWriter->writeAttribute('w:type', 'firstRow');
@@ -182,8 +195,11 @@ class Table extends AbstractStyle
 
     /**
      * Write shading.
+     *
+     * @param \PhpOffice\Common\XMLWriter $xmlWriter
+     * @param \PhpOffice\PhpWord\Style\Table $style
      */
-    private function writeShading(XMLWriter $xmlWriter, TableStyle $style): void
+    private function writeShading(XMLWriter $xmlWriter, TableStyle $style)
     {
         if (null !== $style->getShading()) {
             $xmlWriter->startElement('w:tcPr');
@@ -200,12 +216,16 @@ class Table extends AbstractStyle
      *
      * @param int $value
      */
-    public function setWidth($value = null): void
+    public function setWidth($value = null)
     {
         $this->width = $value;
     }
 
-    private function writeIndent(XMLWriter $xmlWriter, TableStyle $style): void
+    /**
+     * @param XMLWriter $xmlWriter
+     * @param TableStyle $style
+     */
+    private function writeIndent(XMLWriter $xmlWriter, TableStyle $style)
     {
         $indent = $style->getIndent();
 

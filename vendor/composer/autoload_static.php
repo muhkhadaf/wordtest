@@ -16,12 +16,16 @@ class ComposerStaticInit175f515b2811e085f3258b59792b25af
         array (
             'setasign\\Fpdi\\' => 14,
         ),
+        'Z' =>
+        array (
+            'Zend\\Escaper\\' => 13,
+        ),
         'P' =>
         array (
             'Psr\\Log\\' => 8,
             'Psr\\Http\\Message\\' => 17,
             'PhpOffice\\PhpWord\\' => 18,
-            'PhpOffice\\Math\\' => 15,
+            'PhpOffice\\Common\\' => 17,
         ),
         'M' =>
         array (
@@ -40,6 +44,10 @@ class ComposerStaticInit175f515b2811e085f3258b59792b25af
         array (
             0 => __DIR__ . '/..' . '/setasign/fpdi/src',
         ),
+        'Zend\\Escaper\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/zendframework/zend-escaper/src',
+        ),
         'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/src',
@@ -52,9 +60,9 @@ class ComposerStaticInit175f515b2811e085f3258b59792b25af
         array (
             0 => __DIR__ . '/..' . '/phpoffice/phpword/src/PhpWord',
         ),
-        'PhpOffice\\Math\\' =>
+        'PhpOffice\\Common\\' =>
         array (
-            0 => __DIR__ . '/..' . '/phpoffice/math/src/Math',
+            0 => __DIR__ . '/..' . '/phpoffice/common/src/Common',
         ),
         'Mpdf\\PsrLogAwareTrait\\' =>
         array (
@@ -76,6 +84,7 @@ class ComposerStaticInit175f515b2811e085f3258b59792b25af
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'PclZip' => __DIR__ . '/..' . '/pclzip/pclzip/pclzip.lib.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

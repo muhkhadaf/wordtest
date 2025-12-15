@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,44 +11,44 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
 namespace PhpOffice\PhpWord\Element;
 
-use PhpOffice\PhpWord\Shared\Text as SharedText;
+use PhpOffice\Common\Text as CommonText;
 use PhpOffice\PhpWord\Style\Font;
 use PhpOffice\PhpWord\Style\Paragraph;
 
 /**
- * Text element.
+ * Text element
  */
 class Text extends AbstractElement
 {
     /**
-     * Text content.
+     * Text content
      *
-     * @var ?string
+     * @var string
      */
     protected $text;
 
     /**
-     * Text style.
+     * Text style
      *
-     * @var Font|string
+     * @var string|\PhpOffice\PhpWord\Style\Font
      */
     protected $fontStyle;
 
     /**
-     * Paragraph style.
+     * Paragraph style
      *
-     * @var Paragraph|string
+     * @var string|\PhpOffice\PhpWord\Style\Paragraph
      */
     protected $paragraphStyle;
 
     /**
-     * Create a new Text Element.
+     * Create a new Text Element
      *
      * @param string $text
      * @param mixed $fontStyle
@@ -63,12 +62,11 @@ class Text extends AbstractElement
     }
 
     /**
-     * Set Text style.
+     * Set Text style
      *
-     * @param array|Font|string $style
-     * @param array|Paragraph|string $paragraphStyle
-     *
-     * @return Font|string
+     * @param string|array|\PhpOffice\PhpWord\Style\Font $style
+     * @param string|array|\PhpOffice\PhpWord\Style\Paragraph $paragraphStyle
+     * @return string|\PhpOffice\PhpWord\Style\Font
      */
     public function setFontStyle($style = null, $paragraphStyle = null)
     {
@@ -89,9 +87,9 @@ class Text extends AbstractElement
     }
 
     /**
-     * Get Text style.
+     * Get Text style
      *
-     * @return Font|string
+     * @return string|\PhpOffice\PhpWord\Style\Font
      */
     public function getFontStyle()
     {
@@ -99,11 +97,10 @@ class Text extends AbstractElement
     }
 
     /**
-     * Set Paragraph style.
+     * Set Paragraph style
      *
-     * @param array|Paragraph|string $style
-     *
-     * @return Paragraph|string
+     * @param string|array|\PhpOffice\PhpWord\Style\Paragraph $style
+     * @return string|\PhpOffice\PhpWord\Style\Paragraph
      */
     public function setParagraphStyle($style = null)
     {
@@ -122,9 +119,9 @@ class Text extends AbstractElement
     }
 
     /**
-     * Get Paragraph style.
+     * Get Paragraph style
      *
-     * @return Paragraph|string
+     * @return string|\PhpOffice\PhpWord\Style\Paragraph
      */
     public function getParagraphStyle()
     {
@@ -132,23 +129,24 @@ class Text extends AbstractElement
     }
 
     /**
-     * Set text content.
+     * Set text content
      *
      * @param string $text
-     *
      * @return self
      */
     public function setText($text)
     {
-        $this->text = SharedText::toUTF8($text);
+        $this->text = CommonText::toUTF8($text);
 
         return $this;
     }
 
     /**
-     * Get Text content.
+     * Get Text content
+     *
+     * @return string
      */
-    public function getText(): ?string
+    public function getText()
     {
         return $this->text;
     }

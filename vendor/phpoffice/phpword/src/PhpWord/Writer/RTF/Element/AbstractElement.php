@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,91 +11,58 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
 namespace PhpOffice\PhpWord\Writer\RTF\Element;
 
+use PhpOffice\Common\Text as CommonText;
 use PhpOffice\PhpWord\Element\AbstractElement as Element;
 use PhpOffice\PhpWord\Escaper\Rtf;
 use PhpOffice\PhpWord\Settings;
-use PhpOffice\PhpWord\Shared\Text as SharedText;
 use PhpOffice\PhpWord\Style;
 use PhpOffice\PhpWord\Style\Font as FontStyle;
 use PhpOffice\PhpWord\Style\Paragraph as ParagraphStyle;
-use PhpOffice\PhpWord\Writer\RTF as WriterRTF;
+use PhpOffice\PhpWord\Writer\AbstractWriter;
+use PhpOffice\PhpWord\Writer\HTML\Element\AbstractElement as HTMLAbstractElement;
 use PhpOffice\PhpWord\Writer\RTF\Style\Font as FontStyleWriter;
 use PhpOffice\PhpWord\Writer\RTF\Style\Paragraph as ParagraphStyleWriter;
 
 /**
- * Abstract RTF element writer.
+ * Abstract RTF element writer
  *
  * @since 0.11.0
  */
-abstract class AbstractElement
+abstract class AbstractElement extends HTMLAbstractElement
 {
     /**
-     * Parent writer.
+     * Font style
      *
-     * @var WriterRTF
+     * @var \PhpOffice\PhpWord\Style\Font
      */
-    protected $parentWriter;
+    private $fontStyle;
 
     /**
-     * Element.
+     * Paragraph style
      *
-     * @var Element
+     * @var \PhpOffice\PhpWord\Style\Paragraph
      */
-    protected $element;
+    private $paragraphStyle;
 
-    /**
-     * Without paragraph.
-     *
-     * @var bool
-     */
-    protected $withoutP = false;
-
-    /**
-     * Write element.
-     *
-     * @return string
-     */
-    abstract public function write();
-
-    /**
-     * Font style.
-     *
-     * @var FontStyle
-     */
-    protected $fontStyle;
-
-    /**
-     * Paragraph style.
-     *
-     * @var ParagraphStyle
-     */
-    protected $paragraphStyle;
-
-    /**
-     * @var \PhpOffice\PhpWord\Escaper\EscaperInterface
-     */
-    protected $escaper;
-
-    public function __construct(WriterRTF $parentWriter, Element $element, bool $withoutP = false)
+    public function __construct(AbstractWriter $parentWriter, Element $element, $withoutP = false)
     {
-        $this->parentWriter = $parentWriter;
-        $this->element = $element;
-        $this->withoutP = $withoutP;
+        parent::__construct($parentWriter, $element, $withoutP);
+
         $this->escaper = new Rtf();
     }
 
     /**
      * Get font and paragraph styles.
      */
-    protected function getStyles(): void
+    protected function getStyles()
     {
-        /** @var WriterRTF $parentWriter Type hint */
+        /** @var \PhpOffice\PhpWord\Writer\RTF $parentWriter Type hint */
         $parentWriter = $this->parentWriter;
 
         /** @var \PhpOffice\PhpWord\Element\Text $element Type hint */
@@ -132,7 +98,7 @@ abstract class AbstractElement
     }
 
     /**
-     * Write opening.
+     * Write opening
      *
      * @return string
      */
@@ -149,10 +115,9 @@ abstract class AbstractElement
     }
 
     /**
-     * Write text.
+     * Write text
      *
      * @param string $text
-     *
      * @return string
      */
     protected function writeText($text)
@@ -161,11 +126,11 @@ abstract class AbstractElement
             return $this->escaper->escape($text);
         }
 
-        return SharedText::toUnicode($text); // todo: replace with `return $text;` later.
+        return CommonText::toUnicode($text); // todo: replace with `return $text;` later.
     }
 
     /**
-     * Write closing.
+     * Write closing
      *
      * @return string
      */
@@ -179,7 +144,7 @@ abstract class AbstractElement
     }
 
     /**
-     * Write font style.
+     * Write font style
      *
      * @return string
      */
@@ -189,7 +154,7 @@ abstract class AbstractElement
             return '';
         }
 
-        /** @var WriterRTF $parentWriter Type hint */
+        /** @var \PhpOffice\PhpWord\Writer\RTF $parentWriter Type hint */
         $parentWriter = $this->parentWriter;
 
         // Create style writer and set color/name index

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is part of PHPWord - A pure PHP library for reading and writing
  * word processing documents.
@@ -12,7 +11,7 @@
  * contributors, visit https://github.com/PHPOffice/PHPWord/contributors.
  *
  * @see         https://github.com/PHPOffice/PHPWord
- *
+ * @copyright   2010-2018 PHPWord contributors
  * @license     http://www.gnu.org/licenses/lgpl.txt LGPL version 3
  */
 
@@ -22,38 +21,58 @@ use PhpOffice\PhpWord\SimpleType\TblWidth;
 use PhpOffice\PhpWord\SimpleType\VerticalJc;
 
 /**
- * Table cell style.
+ * Table cell style
  */
 class Cell extends Border
 {
+    /**
+     * Vertical alignment constants
+     *
+     * @const string
+     * @deprecated Use \PhpOffice\PhpWord\SimpleType\VerticalJc::TOP instead
+     */
+    const VALIGN_TOP = 'top';
+    /**
+     * @deprecated Use \PhpOffice\PhpWord\SimpleType\VerticalJc::CENTER instead
+     */
+    const VALIGN_CENTER = 'center';
+    /**
+     * @deprecated Use \PhpOffice\PhpWord\SimpleType\VerticalJc::BOTTOM instead
+     */
+    const VALIGN_BOTTOM = 'bottom';
+    /**
+     * @deprecated Use \PhpOffice\PhpWord\SimpleType\VerticalJc::BOTH instead
+     */
+    const VALIGN_BOTH = 'both';
+
     //Text direction constants
     /**
-     * Left to Right, Top to Bottom.
+     * Left to Right, Top to Bottom
      */
     const TEXT_DIR_LRTB = 'lrTb';
     /**
-     * Top to Bottom, Right to Left.
+     * Top to Bottom, Right to Left
      */
     const TEXT_DIR_TBRL = 'tbRl';
     /**
-     * Bottom to Top, Left to Right.
+     * Bottom to Top, Left to Right
      */
     const TEXT_DIR_BTLR = 'btLr';
     /**
-     * Left to Right, Top to Bottom Rotated.
+     * Left to Right, Top to Bottom Rotated
      */
     const TEXT_DIR_LRTBV = 'lrTbV';
     /**
-     * Top to Bottom, Right to Left Rotated.
+     * Top to Bottom, Right to Left Rotated
      */
     const TEXT_DIR_TBRLV = 'tbRlV';
     /**
-     * Top to Bottom, Left to Right Rotated.
+     * Top to Bottom, Left to Right Rotated
      */
     const TEXT_DIR_TBLRV = 'tbLrV';
 
     /**
-     * Vertical merge (rowspan) constants.
+     * Vertical merge (rowspan) constants
      *
      * @const string
      */
@@ -61,95 +80,68 @@ class Cell extends Border
     const VMERGE_CONTINUE = 'continue';
 
     /**
-     * Default border color.
+     * Default border color
      *
      * @const string
      */
     const DEFAULT_BORDER_COLOR = '000000';
 
     /**
-     * Vertical align (top, center, both, bottom).
+     * Vertical align (top, center, both, bottom)
      *
-     * @var null|string
+     * @var string
      */
     private $vAlign;
 
     /**
-     * @var null|int
-     */
-    private $paddingTop;
-
-    /**
-     * @var null|int
-     */
-    private $paddingBottom;
-
-    /**
-     * @var null|int
-     */
-    private $paddingLeft;
-
-    /**
-     * @var null|int
-     */
-    private $paddingRight;
-
-    /**
-     * Text Direction.
+     * Text Direction
      *
      * @var string
      */
     private $textDirection;
 
     /**
-     * colspan.
+     * colspan
      *
      * @var int
      */
     private $gridSpan;
 
     /**
-     * rowspan (restart, continue).
+     * rowspan (restart, continue)
      *
      * - restart: Start/restart merged region
      * - continue: Continue merged region
      *
-     * @var null|string
+     * @var string
      */
     private $vMerge;
 
     /**
-     * Shading.
+     * Shading
      *
-     * @var Shading
+     * @var \PhpOffice\PhpWord\Style\Shading
      */
     private $shading;
 
     /**
-     * Width.
+     * Width
      *
-     * @var ?int
+     * @var int
      */
     private $width;
 
     /**
-     * Width unit.
+     * Width unit
      *
      * @var string
      */
     private $unit = TblWidth::TWIP;
 
     /**
-     * Prevent text from wrapping in the cell.
-     *
-     * @var bool
-     */
-    private $noWrap = true;
-
-    /**
      * Get vertical align.
      *
-     * @return null|string
+     * @return string
      */
     public function getVAlign()
     {
@@ -157,20 +149,13 @@ class Cell extends Border
     }
 
     /**
-     * Set vertical align.
+     * Set vertical align
      *
-     * @param null|string $value
-     *
+     * @param string $value
      * @return self
      */
     public function setVAlign($value = null)
     {
-        if ($value === null) {
-            $this->vAlign = null;
-
-            return $this;
-        }
-
         VerticalJc::validate($value);
         $this->vAlign = $this->setEnumVal($value, VerticalJc::values(), $this->vAlign);
 
@@ -188,29 +173,21 @@ class Cell extends Border
     }
 
     /**
-     * Set text direction.
+     * Set text direction
      *
      * @param string $value
-     *
      * @return self
      */
     public function setTextDirection($value = null)
     {
-        $enum = [
-            self::TEXT_DIR_BTLR,
-            self::TEXT_DIR_TBRL,
-            self::TEXT_DIR_LRTB,
-            self::TEXT_DIR_LRTBV,
-            self::TEXT_DIR_TBRLV,
-            self::TEXT_DIR_TBLRV,
-        ];
+        $enum = array(self::TEXT_DIR_BTLR, self::TEXT_DIR_TBRL);
         $this->textDirection = $this->setEnumVal($value, $enum, $this->textDirection);
 
         return $this;
     }
 
     /**
-     * Get background.
+     * Get background
      *
      * @return string
      */
@@ -224,15 +201,14 @@ class Cell extends Border
     }
 
     /**
-     * Set background.
+     * Set background
      *
      * @param string $value
-     *
      * @return self
      */
     public function setBgColor($value = null)
     {
-        return $this->setShading(['fill' => $value]);
+        return $this->setShading(array('fill' => $value));
     }
 
     /**
@@ -246,10 +222,9 @@ class Cell extends Border
     }
 
     /**
-     * Set grid span (colspan).
+     * Set grid span (colspan)
      *
      * @param int $value
-     *
      * @return self
      */
     public function setGridSpan($value = null)
@@ -262,7 +237,7 @@ class Cell extends Border
     /**
      * Get vertical merge (rowspan).
      *
-     * @return null|string
+     * @return string
      */
     public function getVMerge()
     {
@@ -270,30 +245,23 @@ class Cell extends Border
     }
 
     /**
-     * Set vertical merge (rowspan).
+     * Set vertical merge (rowspan)
      *
-     * @param null|string $value
-     *
+     * @param string $value
      * @return self
      */
     public function setVMerge($value = null)
     {
-        if ($value === null) {
-            $this->vMerge = null;
-
-            return $this;
-        }
-
-        $enum = [self::VMERGE_RESTART, self::VMERGE_CONTINUE];
+        $enum = array(self::VMERGE_RESTART, self::VMERGE_CONTINUE);
         $this->vMerge = $this->setEnumVal($value, $enum, $this->vMerge);
 
         return $this;
     }
 
     /**
-     * Get shading.
+     * Get shading
      *
-     * @return Shading
+     * @return \PhpOffice\PhpWord\Style\Shading
      */
     public function getShading()
     {
@@ -301,10 +269,9 @@ class Cell extends Border
     }
 
     /**
-     * Set shading.
+     * Set shading
      *
      * @param mixed $value
-     *
      * @return self
      */
     public function setShading($value = null)
@@ -315,9 +282,9 @@ class Cell extends Border
     }
 
     /**
-     * Get cell width.
+     * Get cell width
      *
-     * @return ?int
+     * @return int
      */
     public function getWidth()
     {
@@ -325,21 +292,20 @@ class Cell extends Border
     }
 
     /**
-     * Set cell width.
+     * Set cell width
      *
      * @param int $value
-     *
      * @return self
      */
     public function setWidth($value)
     {
-        $this->width = $this->setIntVal($value);
+        $this->setIntVal($value);
 
         return $this;
     }
 
     /**
-     * Get width unit.
+     * Get width unit
      *
      * @return string
      */
@@ -349,112 +315,26 @@ class Cell extends Border
     }
 
     /**
-     * Set width unit.
+     * Set width unit
      *
      * @param string $value
      */
     public function setUnit($value)
     {
-        $this->unit = $this->setEnumVal($value, [TblWidth::AUTO, TblWidth::PERCENT, TblWidth::TWIP], TblWidth::TWIP);
+        $this->unit = $this->setEnumVal($value, array(TblWidth::AUTO, TblWidth::PERCENT, TblWidth::TWIP), TblWidth::TWIP);
 
         return $this;
     }
 
     /**
-     * Set noWrap.
-     */
-    public function setNoWrap(bool $value): self
-    {
-        $this->noWrap = $this->setBoolVal($value, true);
-
-        return $this;
-    }
-
-    /**
-     * Get noWrap.
-     */
-    public function getNoWrap(): bool
-    {
-        return $this->noWrap;
-    }
-
-    /**
-     * Get style padding-top.
-     */
-    public function getPaddingTop(): ?int
-    {
-        return $this->paddingTop;
-    }
-
-    /**
-     * Set style padding-top.
+     * Get default border color
      *
-     * @return $this
-     */
-    public function setPaddingTop(int $value): self
-    {
-        $this->paddingTop = $value;
-
-        return $this;
-    }
-
-    /**
-     * Get style padding-bottom.
-     */
-    public function getPaddingBottom(): ?int
-    {
-        return $this->paddingBottom;
-    }
-
-    /**
-     * Set style padding-bottom.
+     * @deprecated 0.10.0
      *
-     * @return $this
+     * @codeCoverageIgnore
      */
-    public function setPaddingBottom(int $value): self
+    public function getDefaultBorderColor()
     {
-        $this->paddingBottom = $value;
-
-        return $this;
-    }
-
-    /**
-     * Get style padding-left.
-     */
-    public function getPaddingLeft(): ?int
-    {
-        return $this->paddingLeft;
-    }
-
-    /**
-     * Set style padding-left.
-     *
-     * @return $this
-     */
-    public function setPaddingLeft(int $value): self
-    {
-        $this->paddingLeft = $value;
-
-        return $this;
-    }
-
-    /**
-     * Get style padding-right.
-     */
-    public function getPaddingRight(): ?int
-    {
-        return $this->paddingRight;
-    }
-
-    /**
-     * Set style padding-right.
-     *
-     * @return $this
-     */
-    public function setPaddingRight(int $value): self
-    {
-        $this->paddingRight = $value;
-
-        return $this;
+        return self::DEFAULT_BORDER_COLOR;
     }
 }
